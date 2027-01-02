@@ -7,6 +7,8 @@
 # Conditional build:
 # -- build targets
 %bcond_without	doc				# Documentation
+# -- features
+%bcond_without	pch				# pch (pre-compiled headers) in qmake
 # -- build system
 %bcond_with	samurai				# use ninja instead of samurai
 
@@ -115,10 +117,16 @@ BuildRequires:	zlib-devel >= 1.0.8
 BuildRequires:	zstd-devel >= 1.3
 BuildRequires:	Qt6Concurrent-devel = %{version}
 BuildRequires:	Qt6Core-devel = %{version}
+# No Qt6 implementation.
+# BuildRequires:	Qt6Gamepad-devel = %{version}
 BuildRequires:	Qt6Gui-devel = %{version}
 BuildRequires:	Qt6Multimedia-devel = %{version}
+BuildRequires:	Qt6Network-devel = %{version}
+BuildRequires:	Qt6OpenGL-devel = %{version}
 BuildRequires:	Qt6Qml-devel = %{version}
+BuildRequires:	Qt6Quick-devel = %{version}
 BuildRequires:	Qt6ShaderTools-devel = %{version}
+BuildRequires:	Qt6Widgets-devel = %{version}
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %define		filterout	-flto
